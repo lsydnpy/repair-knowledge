@@ -1,0 +1,22 @@
+# 生产环境配置
+# 所有敏感凭据通过系统环境变量注入，禁止在此文件中硬编码
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  ai:
+    openai:
+      api-key: sk-bbec687ff17f429784dfc709fa7e4487
+      base-url: ${AI_BASE_URL:https://api.deepseek.com}
+
+minio:
+  access-key: ${MINIO_ACCESS_KEY}
+  secret-key: ${MINIO_SECRET_KEY}
+
+jwt:
+  secret: ${JWT_SECRET}

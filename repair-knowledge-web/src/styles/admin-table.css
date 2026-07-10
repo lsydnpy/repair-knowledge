@@ -1,0 +1,332 @@
+/* ============================================================
+   管理后台列表页统一规范 — 4 页面共用
+   用户管理 / 设备管理 / 知识库管理 / 流程管理
+   ============================================================ */
+
+/* ========== CSS 变量：深色 / 浅色 ========== */
+.admin-list {
+  --adm-bg: rgba(22, 34, 52, 0.9);
+  --adm-border: rgba(56, 189, 248, 0.12);
+  --adm-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  --adm-header-bg: rgba(40, 60, 82, 0.7);
+  --adm-header-text: #94a3b8;
+  --adm-row-text: #e2e8f0;
+  --adm-row-dim: #8899aa;
+  --adm-stripe-bg: rgba(35, 50, 68, 0.65);
+  --adm-hover-bg: rgba(56, 189, 248, 0.06);
+  --adm-border-line: rgba(56, 189, 248, 0.08);
+  --adm-title-color: #e8f3ff;
+  --adm-page-bg: transparent;
+}
+
+html.light .admin-list {
+  --adm-bg: #ffffff;
+  --adm-border: #e2e8f0;
+  --adm-card-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  --adm-header-bg: #f8fafc;
+  --adm-header-text: #334155;
+  --adm-row-text: #2c3e50;
+  --adm-row-dim: #64748b;
+  --adm-stripe-bg: #f8fafc;
+  --adm-hover-bg: rgba(59, 130, 246, 0.04);
+  --adm-border-line: #e2e8f0;
+  --adm-title-color: #1e293b;
+  --adm-page-bg: #f5f7fa;
+}
+
+/* ========== 容器 ========== */
+.admin-list {
+  width: 100%;
+}
+
+/* ========== el-card 覆盖 ========== */
+.admin-list :deep(.el-card) {
+  background: var(--adm-bg) !important;
+  border: 1px solid var(--adm-border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--adm-card-shadow) !important;
+}
+
+/* ========== 卡片头部 ========== */
+.admin-list :deep(.el-card__header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px !important;
+  border-bottom: 1px solid var(--adm-border-line) !important;
+  background: transparent !important;
+}
+.admin-list :deep(.el-card__header) > div {
+  width: 100%;
+}
+.admin-list :deep(.el-card__header) > span,
+.admin-list :deep(.el-card__header) span {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--adm-title-color);
+  letter-spacing: 0;
+}
+.admin-list :deep(.el-card__body) {
+  padding: 20px 24px !important;
+}
+
+/* ========== 头部筛选栏 ========== */
+.admin-list .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+}
+.admin-list .header-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ========== 按钮统一 ========== */
+.admin-list :deep(.el-button) {
+  border-radius: 6px;
+  font-weight: 500;
+}
+.admin-list :deep(.el-button--primary) {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+.admin-list :deep(.el-button--primary:hover) {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+}
+html.light .admin-list :deep(.el-button--primary) {
+  box-shadow: none !important;
+}
+.admin-list :deep(.el-button--success) {
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+}
+.admin-list :deep(.el-button--success:hover) {
+  background: #059669 !important;
+  border-color: #059669 !important;
+}
+.admin-list :deep(.el-button--danger:not(.is-link)) {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+}
+.admin-list :deep(.el-button--danger.is-link) {
+  color: #ef4444 !important;
+  background: transparent !important;
+  border: none !important;
+}
+html.light .admin-list :deep(.el-button--danger.is-link):hover {
+  background: rgba(239, 68, 68, 0.06) !important;
+}
+
+/* ========== 输入框 / 下拉 ========== */
+.admin-list :deep(.el-input__wrapper) {
+  background: var(--adm-bg) !important;
+  box-shadow: 0 0 0 1px var(--adm-border) inset !important;
+  border-radius: 6px;
+}
+.admin-list :deep(.el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3) inset !important;
+}
+.admin-list :deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 1px #3b82f6 inset !important;
+}
+.admin-list :deep(.el-input__inner) {
+  color: var(--adm-row-text);
+}
+.admin-list :deep(.el-input__inner::placeholder) {
+  color: var(--adm-row-dim);
+}
+html.light .admin-list :deep(.el-input__wrapper) {
+  background: #f8fafc !important;
+  box-shadow: 0 0 0 1px #e2e8f0 inset !important;
+}
+html.light .admin-list :deep(.el-input__wrapper:hover) {
+  box-shadow: 0 0 0 1px #cbd5e1 inset !important;
+}
+html.light .admin-list :deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 1px #3b82f6 inset !important;
+}
+
+.admin-list :deep(.el-select .el-input__wrapper) {
+  background: var(--adm-bg) !important;
+}
+html.light .admin-list :deep(.el-select .el-input__wrapper) {
+  background: #f8fafc !important;
+}
+
+.admin-list :deep(.el-select-dropdown) {
+  background: var(--adm-bg) !important;
+  border: 1px solid var(--adm-border) !important;
+}
+html.light .admin-list :deep(.el-select-dropdown) {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+.admin-list :deep(.el-select-dropdown__item:hover) {
+  background: var(--adm-hover-bg) !important;
+}
+html.light .admin-list :deep(.el-select-dropdown__item:hover) {
+  background: #f1f5f9 !important;
+}
+
+/* ========== 表格全局 ========== */
+.admin-list :deep(.el-table) {
+  --el-table-bg-color: transparent !important;
+  --el-table-header-bg-color: var(--adm-header-bg) !important;
+  --el-table-header-text-color: var(--adm-header-text) !important;
+  --el-table-row-hover-bg-color: var(--adm-hover-bg) !important;
+  --el-table-row-bg-color: transparent !important;
+  --el-table-row-bg-color-light: var(--adm-stripe-bg) !important;
+  --el-table-border-color: transparent !important;
+  --el-text-color-regular: var(--adm-row-text) !important;
+  background: transparent !important;
+}
+
+/* 表头 — 强制单行不换行 */
+.admin-list :deep(.el-table thead th) {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  text-transform: none;
+  text-align: center;
+  color: var(--adm-header-text) !important;
+  background: var(--adm-header-bg) !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--adm-border-line) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* 单元格 */
+.admin-list :deep(.el-table tbody td) {
+  font-size: 13px;
+  color: var(--adm-row-text) !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--adm-border-line) !important;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 斑马行 */
+.admin-list :deep(.el-table__row--striped td),
+.admin-list :deep(.el-table__row--striped > td) {
+  background: var(--adm-stripe-bg) !important;
+}
+
+/* hover */
+.admin-list :deep(.el-table__body tr:hover > td) {
+  background: var(--adm-hover-bg) !important;
+}
+
+/* ========== 标签统一 ========== */
+.admin-list :deep(.el-tag) {
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 10px;
+  height: 24px;
+  line-height: 22px;
+}
+/* 管理员 - 浅红 */
+.admin-list :deep(.el-tag--danger) {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.25) !important;
+  color: #ef4444 !important;
+}
+html.light .admin-list :deep(.el-tag--danger) {
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
+  color: #dc2626 !important;
+}
+/* 检修员/主标签 - 浅蓝 */
+.admin-list :deep(.el-tag--info) {
+  background: rgba(56, 189, 248, 0.1) !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+  color: #38bdf8 !important;
+}
+html.light .admin-list :deep(.el-tag--info) {
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #2563eb !important;
+}
+/* 规范 - 浅紫 */
+.admin-list :deep(.el-tag--primary) {
+  background: rgba(139, 92, 246, 0.1) !important;
+  border-color: rgba(139, 92, 246, 0.25) !important;
+  color: #a78bfa !important;
+}
+html.light .admin-list :deep(.el-tag--primary) {
+  background: #f5f3ff !important;
+  border-color: #ddd6fe !important;
+  color: #7c3aed !important;
+}
+/* 成功 - 浅绿 */
+.admin-list :deep(.el-tag--success) {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  color: #34d399 !important;
+}
+html.light .admin-list :deep(.el-tag--success) {
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+  color: #059669 !important;
+}
+/* 警告 - 浅橙 */
+.admin-list :deep(.el-tag--warning) {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+  color: #fbbf24 !important;
+}
+html.light .admin-list :deep(.el-tag--warning) {
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+  color: #d97706 !important;
+}
+
+/* ========== 开关 ========== */
+.admin-list :deep(.el-switch) {
+  --el-switch-on-color: #3b82f6;
+  --el-switch-off-color: var(--adm-border);
+}
+html.light .admin-list :deep(.el-switch) {
+  --el-switch-off-color: #d1d5db;
+}
+
+/* ========== 分页 ========== */
+.admin-list :deep(.el-pagination) {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-button-bg-color: var(--adm-stripe-bg);
+  --el-pagination-button-border-color: transparent;
+  --el-pagination-button-text-color: var(--adm-row-dim);
+  --el-pagination-button-active-bg-color: #3b82f6;
+  --el-pagination-button-active-text-color: #ffffff;
+  --el-pagination-button-active-border-color: #3b82f6;
+}
+.admin-list .pagination-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+/* ========== 对话框 ========== */
+.admin-list :deep(.el-dialog) {
+  background: var(--adm-bg) !important;
+  border: 1px solid var(--adm-border) !important;
+  border-radius: 8px !important;
+}
+html.light .admin-list :deep(.el-dialog) {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+.admin-list :deep(.el-dialog__title) {
+  color: var(--adm-title-color);
+}
+.admin-list :deep(.el-form-item__label) {
+  color: var(--adm-row-dim);
+}

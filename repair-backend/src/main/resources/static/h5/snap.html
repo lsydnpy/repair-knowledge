@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>拍照上传</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #000; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+  .header { padding: 16px; text-align: center; font-size: 16px; font-weight: 600; background: #111; }
+  .view-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  video { width: 100%; max-height: 70vh; object-fit: cover; }
+  canvas { display: none; }
+  .preview-img { width: 100%; max-height: 70vh; object-fit: contain; }
+  .controls { display: flex; gap: 16px; padding: 20px; justify-content: center; background: #111; }
+  .btn { padding: 12px 32px; border: none; border-radius: 24px; font-size: 16px; cursor: pointer; font-weight: 600; }
+  .btn-capture { background: #fff; color: #000; }
+  .btn-retake { background: #333; color: #fff; }
+  .btn-upload { background: #3b82f6; color: #fff; }
+  .btn-upload:disabled { opacity: 0.5; }
+  .status { text-align: center; padding: 12px; font-size: 13px; color: #94a3b8; }
+  .status.success { color: #22c55e; }
+  .status.error { color: #ef4444; }
+</style>
+</head>
+<body>
+<div class="header">📸 拍照上传</div>
+<div class="view-container" id="viewContainer">
+  <video id="video" autoplay playsinline></video>
+  <img id="preview" class="preview-img" style="display:none;" />
+  <canvas id="canvas"></canvas>
+</div>
+<div class="status" id="status">请允许摄像头访问</div>
+<div class="controls" id="controls">
+  <button class="btn btn-capture" id="captureBtn">拍照</button>
+  <button class="btn btn-retake" id="retakeBtn" style="display:none;">重拍</button>
+  <button class="btn btn-upload" id="uploadBtn" style="display:none;" disabled>上传中...</button>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const sessionId = params.get('session');
+if (!sessionId) {
+  document.getElementById('status').textContent = '❌ 无效的会话';
+  document.getElementById('status').className = 'status error';
+}
+
+const video = document.getElementById('video');
+const preview = document.getElementById('preview');
+const canvas = document.getElementById('canvas');
+const captureBtn = document.getElementById('captureBtn');
+const retakeBtn = document.getElementById('retakeBtn');
+const uploadBtn = document.getElementById('uploadBtn');
+const statusEl = document.getElementById('status');
+
+let capturedBlob = null;
+let stream = null;
+
+// 启动摄像头
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }
+    });
+    video.srcObject = stream;
+    statusEl.textContent = '对准设备拍照';
+    statusEl.className = 'status';
+  } catch (e) {
+    statusEl.textContent = '❌ 无法访问摄像头: ' + e.message;
+    statusEl.className = 'status error';
+    captureBtn.disabled = true;
+  }
+}
+startCamera();
+
+// 拍照
+captureBtn.addEventListener('click', () => {
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  canvas.toBlob((blob) => {
+    capturedBlob = blob;
+    preview.src = URL.createObjectURL(blob);
+    preview.style.display = 'block';
+    video.style.display = 'none';
+    captureBtn.style.display = 'none';
+    retakeBtn.style.display = 'inline-block';
+    uploadBtn.style.display = 'inline-block';
+    uploadBtn.textContent = '上传';
+    uploadBtn.disabled = false;
+    statusEl.textContent = '确认照片，点击上传';
+    statusEl.className = 'status';
+    // 停止摄像头
+    if (stream) stream.getTracks().forEach(t => t.stop());
+  }, 'image/jpeg', 0.85);
+});
+
+// 重拍
+retakeBtn.addEventListener('click', () => {
+  capturedBlob = null;
+  preview.src = '';
+  preview.style.display = 'none';
+  video.style.display = 'block';
+  captureBtn.style.display = 'inline-block';
+  retakeBtn.style.display = 'none';
+  uploadBtn.style.display = 'none';
+  uploadBtn.disabled = true;
+  statusEl.textContent = '对准设备拍照';
+  statusEl.className = 'status';
+  startCamera();
+});
+
+// 上传
+uploadBtn.addEventListener('click', async () => {
+  if (!capturedBlob || !sessionId) return;
+  uploadBtn.disabled = true;
+  uploadBtn.textContent = '上传中...';
+  statusEl.textContent = '正在上传...';
+  const formData = new FormData();
+  formData.append('image', capturedBlob, `photo-${Date.now()}.jpg`);
+  try {
+    const BASE = window.location.origin;
+    const res = await fetch(`${BASE}/api/diagnosis/session/${sessionId}/upload`, {
+      method: 'POST', body: formData
+    });
+    if (res.ok) {
+      statusEl.textContent = '✅ 上传成功！可继续拍照';
+      statusEl.className = 'status success';
+      // 重置，可继续拍下一张
+      capturedBlob = null;
+      preview.src = '';
+      preview.style.display = 'none';
+      video.style.display = 'block';
+      captureBtn.style.display = 'inline-block';
+      captureBtn.textContent = '继续拍照';
+      retakeBtn.style.display = 'none';
+      uploadBtn.style.display = 'none';
+      startCamera();
+    } else {
+      const err = await res.json();
+      statusEl.textContent = '❌ 上传失败: ' + (err.message || '未知错误');
+      statusEl.className = 'status error';
+      uploadBtn.disabled = false;
+      uploadBtn.textContent = '上传';
+    }
+  } catch (e) {
+    statusEl.textContent = '❌ 网络错误: ' + e.message;
+    statusEl.className = 'status error';
+    uploadBtn.disabled = false;
+    uploadBtn.textContent = '上传';
+  }
+});
+</script>
+</body>
+</html>

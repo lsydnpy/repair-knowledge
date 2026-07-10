@@ -1,0 +1,123 @@
+server:
+  port: 10009
+
+spring:
+  application:
+    name: repair-backend
+  profiles:
+    active: dev
+
+  web:
+    resources:
+      add-mappings: true
+      static-locations: classpath:/static/
+
+  data:
+    redis:
+      host: 192.168.88.130
+      port: 6379
+      password: ${REDIS_PASSWORD:root}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/repair_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      connection-timeout: 30000
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.repair.modules.*.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: 604800000
+
+file:
+  upload-path: ./uploads
+  allowed-extensions: pdf,doc,docx,xls,xlsx,png,jpg,jpeg
+
+# 图片静态资源目录：./images/motorcycle_images/
+
+minio:
+  enabled: true
+  endpoint: http://localhost:9000
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket: repair-system
+
+logging:
+  level:
+    com.repair: debug
+
+# Spring AI DeepSeek Configuration
+spring.ai.openai.api-key: ${AI_API_KEY:}
+spring.ai.openai.base-url: ${AI_BASE_URL:https://api.deepseek.com}
+spring.ai.openai.chat.options.model: deepseek-chat
+
+# CORS Configuration
+cors:
+  allowed-origins: http://localhost:5173,http://localhost:3000
+
+# Knife4j Configuration
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.repair.modules.*.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# Spring Boot Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true

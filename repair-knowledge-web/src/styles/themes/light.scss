@@ -1,0 +1,712 @@
+/* ========== 浅色主题 - 整体浅色系，仅用微弱对比度区分区域 ========== */
+
+html.light {
+  /* 基础色调 - 柔和的蓝灰色系 */
+  --primary-color: #3b82f6;
+  --primary-blue: #60a5fa;
+  --bg-color: #f1f5f9;
+  --panel-bg: #ffffff;
+  --header-bg: #ffffff;
+  --sidebar-bg: #f8fafc;
+  --text-color: #1e293b;
+  --text-secondary: #64748b;
+  --text-dim: #94a3b8;
+  --border-color: #e2e8f0;
+  --glow-color: rgba(59, 130, 246, 0.08);
+
+  /* Element Plus 变量 */
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color: #f8fafc;
+  --el-fill-color-light: #f1f5f9;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f1f5f9;
+  --el-text-color-primary: #1e293b;
+  --el-text-color-regular: #475569;
+  --el-text-color-secondary: #64748b;
+  --el-text-color-placeholder: #94a3b8;
+  --el-text-color-disabled: #cbd5e1;
+  --el-border-color: #e2e8f0;
+  --el-border-color-light: #f1f5f9;
+  --el-border-color-lighter: #f8fafc;
+  --el-success-color: #10b981;
+  --el-warning-color: #f59e0b;
+  --el-danger-color: #ef4444;
+  --el-info-color: #3b82f6;
+  --el-table-bg-color: #ffffff;
+  --el-table-header-bg-color: #f8fafc;
+  --el-table-header-text-color: #64748b;
+  --el-table-row-hover-bg-color: #f1f5f9;
+  --el-table-row-bg-color: #ffffff;
+  --el-table-row-bg-color-light: #f8fafc;
+  --el-table-column-hover-bg-color: #f1f5f9;
+  --el-card-bg-color: #ffffff;
+  --el-input-bg-color: #f8fafc;
+  --el-input-text-color: #1e293b;
+  --el-select-dropdown-bg-color: #ffffff;
+  --el-select-option-hover-bg-color: #f1f5f9;
+  --el-dialog-bg-color: #ffffff;
+  --el-pagination-button-bg-color: #f1f5f9;
+  --el-pagination-button-text-color: #64748b;
+  --el-pagination-button-active-bg-color: #eff6ff;
+  --el-pagination-button-active-text-color: #3b82f6;
+  --el-tag-bg-color: #eff6ff;
+  --el-switch-on-color: #3b82f6;
+  --el-switch-off-color: #cbd5e1;
+  --el-switch-on-bg-color: #dbeafe;
+  --el-menu-bg-color: transparent;
+  --el-menu-hover-bg-color: #f1f5f9;
+  --el-menu-active-color: #3b82f6;
+}
+
+/*  body 背景 */
+html.light body {
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+html.light body::before {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+}
+
+html.light body::after {
+  background: radial-gradient(ellipse, rgba(59, 130, 246, 0.04) 0%, transparent 70%);
+}
+
+/* ========== 顶部导航栏 ========== */
+html.light .app-header {
+  background: #ffffff;
+  color: #1e293b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+html.light .app-header::after {
+  background: linear-gradient(90deg, transparent, #3b82f6, rgba(59, 130, 246, 0.4), transparent);
+}
+
+html.light .header-left {
+  background: transparent;
+  border-right: 1px solid #e2e8f0;
+}
+
+html.light .header-title {
+  background: linear-gradient(90deg, #1e293b 40%, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .header-menu .el-menu-item {
+  color: #64748b;
+}
+
+html.light .header-menu .el-menu-item:hover {
+  color: #475569;
+  background: #f1f5f9 !important;
+}
+
+html.light .header-menu .el-menu-item.is-active {
+  color: #3b82f6;
+  background: #eff6ff !important;
+}
+
+html.light .header-icon-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+html.light .header-icon-btn:hover {
+  color: #3b82f6;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+html.light .user-dropdown:hover {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+html.light .user-name {
+  color: #1e293b;
+}
+
+html.light .user-role {
+  color: #64748b;
+}
+
+html.light .user-avatar {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border: 2px solid #bfdbfe;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.15);
+}
+
+/* ========== 布局背景 ========== */
+html.light .main-layout {
+  background: #f1f5f9;
+}
+
+html.light .admin-layout {
+  background: #f1f5f9;
+}
+
+html.light .admin-content {
+  background: #f1f5f9;
+}
+
+/* ========== 侧边栏 ========== */
+html.light .app-sidebar {
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+}
+
+html.light .app-sidebar::before {
+  background: linear-gradient(180deg, transparent, #cbd5e1, rgba(203, 213, 225, 0.3), transparent);
+}
+
+html.light .sidebar-title {
+  background: linear-gradient(90deg, #1e293b 40%, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .sidebar-menu .el-menu-item {
+  color: #64748b;
+  background: transparent !important;
+}
+
+html.light .sidebar-menu .el-menu-item:hover {
+  color: #475569;
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0;
+}
+
+html.light .sidebar-menu .el-menu-item.is-active {
+  color: #3b82f6;
+  background: #eff6ff !important;
+  border-color: #bfdbfe;
+  box-shadow: none;
+}
+
+html.light .sidebar-menu .el-menu-item.is-active::before {
+  background: linear-gradient(180deg, #3b82f6, #60a5fa);
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.3);
+}
+
+html.light .sidebar-collapse {
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+html.light .sidebar-collapse:hover {
+  color: #3b82f6;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+/* ========== 卡片组件 - 浅色背景，微弱边框区分 ========== */
+html.light .stats-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+html.light .stats-card::before {
+  background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+  opacity: 0.3;
+}
+
+html.light .stats-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+html.light .stats-card-glow {
+  opacity: 0.06;
+}
+
+html.light .stats-label {
+  color: #64748b;
+}
+
+html.light .stats-sub {
+  color: #94a3b8;
+  border-top-color: #f1f5f9;
+}
+
+html.light .trend-up { color: #059669; background: #ecfdf5; }
+html.light .trend-down { color: #d97706; background: #fffbeb; }
+html.light .trend-alert { color: #dc2626; background: #fef2f2; }
+
+/* ========== Dashboard 图表卡片 ========== */
+html.light .chart-card,
+html.light .summary-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+html.light .chart-card::before,
+html.light .summary-card::before {
+  background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+  opacity: 0.3;
+}
+
+html.light .chart-card :deep(.el-card__header) span,
+html.light .summary-card :deep(.el-card__header) span {
+  color: #1e293b;
+}
+
+html.light .chart-card :deep(.el-card__header),
+html.light .summary-card :deep(.el-card__header) {
+  border-bottom-color: #f1f5f9;
+}
+
+html.light .summary-item {
+  border-bottom-color: #f1f5f9;
+}
+
+html.light .summary-item::before {
+  background: #f8fafc;
+}
+
+html.light .s-label {
+  color: #64748b;
+}
+
+html.light .s-label::before {
+  background: #3b82f6;
+  box-shadow: 0 0 4px rgba(59, 130, 246, 0.3);
+}
+
+html.light .s-value {
+  color: #3b82f6;
+}
+
+/* ========== 表格 ========== */
+html.light .el-table__header th {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+html.light .el-table__body td {
+  color: #475569 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+html.light .el-table__body tr:hover td {
+  color: #1e293b !important;
+}
+
+html.light .el-table__body tr.el-table__row--striped {
+  background-color: #f8fafc !important;
+}
+
+html.light .el-table__body tr.el-table__row--striped > td {
+  background-color: #f8fafc !important;
+}
+
+html.light .el-table__body tr.el-table__row--striped:hover > td {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .el-table--enable-row-hover .el-table__body tr:hover > td {
+  background-color: #f1f5f9 !important;
+}
+
+/* ========== 通用卡片覆盖 ========== */
+html.light .el-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+/* ========== 表单输入 ========== */
+html.light .el-input__wrapper,
+html.light .el-textarea__inner {
+  background: #f8fafc;
+  box-shadow: 0 0 0 1px #e2e8f0 inset;
+}
+
+html.light .el-input__wrapper:hover,
+html.light .el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px #cbd5e1 inset;
+}
+
+html.light .el-input__wrapper.is-focus,
+html.light .el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px #3b82f6 inset;
+}
+
+/* ========== 下拉菜单 ========== */
+html.light .el-dropdown-menu {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+html.light .el-dropdown-menu__item {
+  color: #475569;
+}
+
+html.light .el-dropdown-menu__item:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* ========== 对话框 ========== */
+html.light .el-dialog {
+  background: #ffffff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+html.light .el-dialog__header {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* ========== 分页 ========== */
+html.light .el-pagination .el-pager li {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+html.light .el-pagination .el-pager li:hover {
+  color: #3b82f6;
+}
+
+html.light .el-pagination .el-pager li.is-active {
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+/* ========== 标签 ========== */
+html.light .el-tag {
+  background: #eff6ff;
+  border-color: #dbeafe;
+  color: #3b82f6;
+}
+
+html.light .el-tag--success {
+  background: #ecfdf5;
+  border-color: #d1fae5;
+  color: #059669;
+}
+
+html.light .el-tag--warning {
+  background: #fffbeb;
+  border-color: #fef3c7;
+  color: #d97706;
+}
+
+html.light .el-tag--danger {
+  background: #fef2f2;
+  border-color: #fee2e2;
+  color: #dc2626;
+}
+
+/* ========== 按钮 ========== */
+html.light .el-button--default {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+html.light .el-button--default:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+html.light .el-button--primary {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* ========== 消息提示 ========== */
+html.light .el-message {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ========== 菜单 ========== */
+html.light .el-menu {
+  background: transparent;
+}
+
+html.light .el-sub-menu__title {
+  color: #64748b;
+}
+
+html.light .el-sub-menu__title:hover {
+  background: #f1f5f9;
+}
+
+/* ========== Link 按钮高对比度 ========== */
+html.light .el-button.is-link.el-button--primary {
+  color: #2563eb !important;
+  font-weight: 600;
+}
+html.light .el-button.is-link.el-button--primary:hover {
+  color: #1d4ed8 !important;
+  background: rgba(37, 99, 235, 0.08) !important;
+}
+html.light .el-button.is-link.el-button--danger {
+  color: #dc2626 !important;
+  font-weight: 600;
+}
+html.light .el-button.is-link.el-button--danger:hover {
+  color: #b91c1c !important;
+  background: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* ========== 管理页面统一覆盖 - 覆盖写死的深色样式 ========== */
+
+/* 所有管理页面的卡片 */
+html.light [class*="-manage"] :deep(.el-card),
+html.light [class*="-manage"] .el-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+html.light [class*="-manage"] :deep(.el-card)::before,
+html.light [class*="-manage"] .el-card::before {
+  background: linear-gradient(90deg, transparent, #cbd5e1, transparent) !important;
+  opacity: 0.3 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-card__header),
+html.light [class*="-manage"] .el-card__header {
+  border-bottom-color: #f1f5f9 !important;
+  background: transparent !important;
+}
+
+html.light [class*="-manage"] :deep(.el-card__header) span,
+html.light [class*="-manage"] .el-card__header span {
+  color: #1e293b !important;
+}
+
+/* 管理页面表格 */
+html.light [class*="-manage"] :deep(.el-table),
+html.light [class*="-manage"] .el-table {
+  --el-table-bg-color: transparent !important;
+  --el-table-header-text-color: #64748b !important;
+  --el-table-row-hover-bg-color: #f1f5f9 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-table thead th),
+html.light [class*="-manage"] .el-table thead th {
+  color: #334155 !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  border-bottom-color: #e2e8f0 !important;
+  background: #f8fafc !important;
+}
+
+html.light [class*="-manage"] :deep(.el-table tbody td),
+html.light [class*="-manage"] .el-table tbody td {
+  color: #475569 !important;
+  border-bottom-color: #f1f5f9 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-table tbody tr:hover td),
+html.light [class*="-manage"] .el-table tbody tr:hover td {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+}
+
+html.light [class*="-manage"] :deep(.el-table__row--striped td),
+html.light [class*="-manage"] .el-table__row--striped td {
+  background: #f8fafc !important;
+}
+
+/* 管理页面输入框 */
+html.light [class*="-manage"] :deep(.el-input__wrapper),
+html.light [class*="-manage"] .el-input__wrapper,
+html.light [class*="-manage"] :deep(.el-textarea__inner),
+html.light [class*="-manage"] .el-textarea__inner {
+  background: #f8fafc !important;
+  box-shadow: 0 0 0 1px #e2e8f0 inset !important;
+}
+
+html.light [class*="-manage"] :deep(.el-input__inner),
+html.light [class*="-manage"] .el-input__inner {
+  color: #1e293b !important;
+}
+
+html.light [class*="-manage"] :deep(.el-input__wrapper:hover),
+html.light [class*="-manage"] .el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px #cbd5e1 inset !important;
+}
+
+html.light [class*="-manage"] :deep(.el-input__wrapper.is-focus),
+html.light [class*="-manage"] .el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #3b82f6 inset !important;
+}
+
+/* 管理页面选择器 */
+html.light [class*="-manage"] :deep(.el-select .el-input__wrapper),
+html.light [class*="-manage"] .el-select .el-input__wrapper {
+  background: #f8fafc !important;
+  box-shadow: 0 0 0 1px #e2e8f0 inset !important;
+}
+
+html.light [class*="-manage"] :deep(.el-select-dropdown),
+html.light [class*="-manage"] .el-select-dropdown {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light [class*="-manage"] :deep(.el-select-option:hover),
+html.light [class*="-manage"] .el-select-option:hover {
+  background: #f1f5f9 !important;
+}
+
+/* 管理页面按钮 */
+html.light [class*="-manage"] :deep(.el-button--primary),
+html.light [class*="-manage"] .el-button--primary {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+  box-shadow: none !important;
+}
+
+html.light [class*="-manage"] :deep(.el-button--primary:hover),
+html.light [class*="-manage"] .el-button--primary:hover {
+  background: #2563eb !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25) !important;
+}
+
+html.light [class*="-manage"] :deep(.el-button--success),
+html.light [class*="-manage"] .el-button--success {
+  background: #10b981 !important;
+  border-color: #10b981 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-button--danger),
+html.light [class*="-manage"] .el-button--danger {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+}
+
+/* 管理页面对话框 */
+html.light [class*="-manage"] :deep(.el-dialog),
+html.light [class*="-manage"] .el-dialog {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+html.light [class*="-manage"] :deep(.el-dialog__title),
+html.light [class*="-manage"] .el-dialog__title {
+  color: #1e293b !important;
+}
+
+html.light [class*="-manage"] :deep(.el-form-item__label),
+html.light [class*="-manage"] .el-form-item__label {
+  color: #475569 !important;
+}
+
+/* 管理页面标签 */
+html.light [class*="-manage"] :deep(.el-tag--primary),
+html.light [class*="-manage"] .el-tag--primary {
+  background: #eff6ff !important;
+  border-color: #dbeafe !important;
+  color: #3b82f6 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-tag--success),
+html.light [class*="-manage"] .el-tag--success {
+  background: #ecfdf5 !important;
+  border-color: #d1fae5 !important;
+  color: #059669 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-tag--warning),
+html.light [class*="-manage"] .el-tag--warning {
+  background: #fffbeb !important;
+  border-color: #fef3c7 !important;
+  color: #d97706 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-tag--danger),
+html.light [class*="-manage"] .el-tag--danger {
+  background: #fef2f2 !important;
+  border-color: #fee2e2 !important;
+  color: #dc2626 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-tag--info),
+html.light [class*="-manage"] .el-tag--info {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+/* 管理页面分页 */
+html.light [class*="-manage"] :deep(.el-pagination .el-pager li),
+html.light [class*="-manage"] .el-pagination .el-pager li {
+  background: #f1f5f9 !important;
+  border-color: transparent !important;
+  color: #64748b !important;
+}
+
+html.light [class*="-manage"] :deep(.el-pagination .el-pager li.is-active),
+html.light [class*="-manage"] .el-pagination .el-pager li.is-active {
+  background: #eff6ff !important;
+  color: #3b82f6 !important;
+}
+
+/* 管理页面开关 */
+html.light [class*="-manage"] :deep(.el-switch__core),
+html.light [class*="-manage"] .el-switch__core {
+  background: #cbd5e1 !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light [class*="-manage"] :deep(.el-switch.is-checked .el-switch__core),
+html.light [class*="-manage"] .el-switch.is-checked .el-switch__core {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+/* 管理页面步骤卡片 */
+html.light [class*="-manage"] .step-card {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light [class*="-manage"] .step-card-header strong,
+html.light [class*="-manage"] .step-editor-header h3 {
+  color: #1e293b !important;
+}
+
+/* 管理页面日期选择器 */
+html.light [class*="-manage"] :deep(.el-picker-panel),
+html.light [class*="-manage"] .el-picker-panel {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* 管理页面数字输入框 */
+html.light [class*="-manage"] :deep(.el-input-number .el-input__wrapper),
+html.light [class*="-manage"] .el-input-number .el-input__wrapper {
+  background: #f8fafc !important;
+  box-shadow: 0 0 0 1px #e2e8f0 inset !important;
+}
+
+/* 空状态 */
+html.light [class*="-manage"] :deep(.el-empty__description),
+html.light [class*="-manage"] .el-empty__description {
+  color: #94a3b8 !important;
+}

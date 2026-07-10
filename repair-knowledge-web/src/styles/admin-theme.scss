@@ -1,0 +1,180 @@
+$admin-card-bg: rgba(10, 18, 30, 0.92);
+$admin-border-color: rgba(0, 212, 255, 0.18);
+$admin-text-primary: #e2e8f0;
+$admin-text-secondary: #64748b;
+$admin-text-dim: #334155;
+$admin-glow-color: rgba(0, 212, 255, 0.22);
+
+@mixin admin-card {
+  background: $admin-card-bg;
+  border: 1px solid $admin-border-color;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    opacity: 0.4;
+  }
+}
+
+@mixin admin-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.08);
+  background: transparent;
+  
+  span {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: $admin-text-primary;
+  }
+}
+
+@mixin admin-table {
+  --el-table-bg-color: transparent;
+  --el-table-header-text-color: $admin-text-dim;
+  --el-table-row-hover-bg-color: rgba(0, 212, 255, 0.03);
+  --el-table-row-bg-color: transparent;
+  --el-table-row-bg-color-light: rgba(0, 212, 255, 0.02);
+  
+  thead th {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: $admin-text-dim;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+    background: rgba(0, 212, 255, 0.02);
+  }
+  
+  tbody td {
+    font-size: 12.5px;
+    color: $admin-text-secondary;
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.04);
+  }
+  
+  tbody tr:hover td {
+    background: rgba(0, 212, 255, 0.03);
+    color: #cbd5e1;
+  }
+  
+  .el-table__row--striped td {
+    background: rgba(0, 212, 255, 0.02);
+  }
+}
+
+@mixin admin-input {
+  --el-input-bg-color: rgba(0, 212, 255, 0.04);
+  --el-input-border-color: rgba(0, 212, 255, 0.15);
+  --el-input-text-color: $admin-text-primary;
+  --el-input-placeholder-color: $admin-text-dim;
+  
+  &:hover {
+    --el-input-border-color: rgba(0, 212, 255, 0.3);
+  }
+  
+  &.is-focus {
+    --el-input-border-color: #00d4ff;
+    --el-input-box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.1);
+  }
+}
+
+@mixin admin-select {
+  --el-select-dropdown-bg-color: rgba(10, 18, 30, 0.98);
+  --el-select-dropdown-border-color: rgba(0, 212, 255, 0.18);
+  --el-select-option-hover-bg-color: rgba(0, 212, 255, 0.1);
+}
+
+@mixin admin-button {
+  &.el-button--primary {
+    background: linear-gradient(135deg, #0ea5e9, #00d4ff);
+    border: none;
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
+    
+    &:hover {
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.6);
+    }
+  }
+  
+  &.el-button--success {
+    background: linear-gradient(135deg, #059669, #10b981);
+    border: none;
+  }
+  
+  &.el-button--danger {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    border: none;
+  }
+}
+
+@mixin admin-dialog {
+  --el-dialog-bg-color: rgba(10, 18, 30, 0.98);
+  --el-dialog-border-color: rgba(0, 212, 255, 0.18);
+  --el-dialog-title-color: $admin-text-primary;
+  
+  .el-form-item__label {
+    color: $admin-text-secondary;
+  }
+  
+  .el-form-item__error {
+    color: #ef4444;
+  }
+}
+
+@mixin admin-tag {
+  &.el-tag--primary {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: rgba(0, 212, 255, 0.25);
+    color: #00d4ff;
+  }
+  
+  &.el-tag--success {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.25);
+    color: #10b981;
+  }
+  
+  &.el-tag--warning {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.25);
+    color: #f59e0b;
+  }
+  
+  &.el-tag--danger {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.25);
+    color: #ef4444;
+  }
+  
+  &.el-tag--info {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: rgba(99, 102, 241, 0.25);
+    color: #818cf8;
+  }
+}
+
+@mixin admin-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-button-bg-color: rgba(0, 212, 255, 0.06);
+  --el-pagination-button-border-color: rgba(0, 212, 255, 0.15);
+  --el-pagination-button-text-color: $admin-text-secondary;
+  --el-pagination-button-active-bg-color: rgba(0, 212, 255, 0.15);
+  --el-pagination-button-active-text-color: #00d4ff;
+  --el-pagination-button-active-border-color: rgba(0, 212, 255, 0.4);
+}
+
+@mixin admin-switch {
+  --el-switch-on-color: #00d4ff;
+  --el-switch-off-color: rgba(0, 212, 255, 0.2);
+  --el-switch-on-bg-color: rgba(0, 212, 255, 0.15);
+}

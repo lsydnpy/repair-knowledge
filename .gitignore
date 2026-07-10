@@ -1,0 +1,17 @@
+node_modules/
+dist/
+target/
+*.class
+*.jar
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.iml
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.superpowers/
